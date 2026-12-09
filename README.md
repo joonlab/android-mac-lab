@@ -70,9 +70,9 @@
 <td width="50%" valign="top">
 <a href="https://github.com/joonlab/clipbridge"><img src="docs/images/projects/clipbridge.png" alt="ClipBridge" width="400"></a><br>
 <b><a href="https://github.com/joonlab/clipbridge">ClipBridge</a></b> <sub>· 2026-09-20 시작</sub><br>
-폰 앱 하나와 맥 서버 하나로 클립보드·파일·링크·알림·문자를 잇습니다. 맥→폰 클립보드는 복사만 하면 자동입니다.<br>
-<sub>An Android app and a macOS server that bridge clipboard, files, links, notifications and SMS over Tailscale.</sub><br>
-<sub>동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26</sub>
+폰 앱 하나와 맥 서버 하나로 클립보드(글·이미지)·파일·링크·알림·문자를 잇습니다. QR 로 페어링하고, 맥에서 폰 알림에 답장하고, 전화 받기·폰 찾기·사진 받기도 맥에서 합니다.<br>
+<sub>An Android app and a macOS server that bridge clipboard (text and images), resumable file transfer, links, notifications with replies, calls, photos and SMS over Tailscale, paired by QR code.</sub><br>
+<sub>동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26 · 12월 기능은 빌드·자동 테스트까지</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/joonlab/galaxy-ondevice-stt"><img src="docs/images/projects/galaxy-ondevice-stt.png" alt="galaxy-ondevice-stt" width="400"></a><br>
@@ -126,7 +126,7 @@
 <td width="50%" valign="top">
 <a href="https://github.com/joonlab/fold-agent"><img src="docs/images/projects/fold-agent.png" alt="폴드 에이전트" width="400"></a><br>
 <b><a href="https://github.com/joonlab/fold-agent">폴드 에이전트</a></b> <sub>· 2026-09-26 시작</sub><br>
-말로 시키면 폰이 스스로 앱을 열고 누르고 답하는 안드로이드 에이전트입니다. 확인 게이트·재계획·사람 개입이 붙어 있습니다.<br>
+말로 시키면 폰이 스스로 앱을 열고 누르고 답하는 안드로이드 에이전트입니다. 실행 전 확인 창·재계획·사람 개입이 붙어 있습니다.<br>
 <sub>A Claude Code–style agent on the phone: accessibility, on-device speech and an LLM tool loop with confirm gates, re-planning and human takeover.</sub><br>
 <sub>동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26</sub>
 </td>
