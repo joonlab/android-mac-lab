@@ -40,16 +40,22 @@
 
 | 아이폰 + 맥에서 쓰던 것 | 이 랩에서 | 되는 정도 |
 |---|---|---|
-| 유니버설 클립보드 | [ClipBridge](https://github.com/joonlab/clipbridge) | 맥 → 폰은 복사만 하면 1~2초 안에 자동. 폰 → 맥은 빠른 설정 타일을 두 번 눌러야 합니다 |
-| 에어드롭 | [ClipBridge](https://github.com/joonlab/clipbridge) 공유 시트 「맥으로 보내기」, `file2phone` | 양방향 파일. 여러 개 한 번에 됩니다 |
+| 유니버설 클립보드 | [ClipBridge](https://github.com/joonlab/clipbridge) | 맥 → 폰은 복사만 하면 1~2초 안에 자동. 폰 → 맥은 빠른 설정 타일을 두 번 눌러야 합니다. 이미지도 PNG 로 주고받습니다(12월) |
+| 에어드롭 | [ClipBridge](https://github.com/joonlab/clipbridge) 공유 시트 「맥으로 보내기」, `file2phone` | 양방향 파일. 여러 개 한 번에 됩니다. 끊기면 받은 자리부터 이어 받고 SHA-256 이 맞을 때만 저장합니다(12월) |
 | iPhone 미러링 | [ClipBridge](https://github.com/joonlab/clipbridge) `phone` (scrcpy 래퍼) | 폰 화면을 끈 채 맥에서 조작, APK를 창에 끌어다 놓으면 설치 |
-| Sidecar | [DeskPad Fold](https://github.com/joonlab/deskpad-fold) | 폰이 맥의 보조 모니터가 됩니다. 가로/세로·해상도 선택. 보기 전용이고 같은 네트워크가 필요합니다 |
+| Sidecar | [DeskPad Fold](https://github.com/joonlab/deskpad-fold) | 폰이 맥의 보조 모니터가 됩니다. 가로/세로·해상도 선택. 보기 전용입니다. 맥에 Tailscale 이 켜져 있으면 폰도 같은 tailnet 에 있어야 하고, 꺼져 있으면 같은 와이파이여야 합니다 |
 | 연속성 카메라 (카메라) | [ClipBridge](https://github.com/joonlab/clipbridge) `phone-cam` + OBS 가상 카메라 | 폰 카메라가 맥 웹캠이 됩니다. 화상회의 실제 통화는 아직 확인하지 못했습니다 |
-| 연속성 카메라 (마이크) | [foldmic](https://github.com/joonlab/foldmic) | 폰 마이크가 맥의 시스템 기본 입력이 됩니다. 멀리 떨어져 있어도 됩니다 |
-| 맥에서 문자·알림 보기 | [ClipBridge](https://github.com/joonlab/clipbridge) 알림 미러링, `phone-sms` | 알림은 맥 알림센터로. 문자는 읽기·검색까지, 발송은 확인 절차만 만들었습니다 |
+| 연속성 카메라 (마이크) | [foldmic](https://github.com/joonlab/foldmic) | 폰 마이크가 맥의 시스템 기본 입력이 됩니다. 멀리 떨어져 있어도 됩니다. 소리가 멈추면 스스로 다시 붙고, 다섯 번 실패하면 원래 입력으로 돌아갑니다 |
+| 맥에서 문자·알림 보기 | [ClipBridge](https://github.com/joonlab/clipbridge) 알림 미러링, `phone-sms` | 알림은 맥 알림센터로. 맥에 alerter 가 있으면 답장·버튼·닫기를 폰에 그대로 하고, 폰에서 지운 알림은 맥에서도 사라집니다(12월). 문자는 읽기·검색까지, 발송은 확인 절차만 만들었습니다 |
+| 맥에서 전화 받기 | [ClipBridge](https://github.com/joonlab/clipbridge) 통화 알림, `phone-call` | 전화가 오면 맥 알림의 «받기»·«거절», 통화 중엔 «끊기». 통화 소리는 폰에 남습니다. 걸기는 폰 다이얼러에 번호만 채웁니다(12월, 삼성 다이얼러 실기 미확인) |
+| Handoff (링크) | [ClipBridge](https://github.com/joonlab/clipbridge) 공유 시트 「맥에서 열기」, `link2phone` | 폰에서 공유한 링크를 맥 브라우저로(12월), 맥 링크를 폰으로 |
+| 나의 찾기 「사운드 재생」 | [ClipBridge](https://github.com/joonlab/clipbridge) `phone-ring` | 맥에서 폰 알람을 최대 볼륨으로 울리고 손전등을 깜빡입니다. 같은 tailnet 에 있어야 합니다(12월) |
+| 맥 배터리 위젯, 사진 가져오기 | [ClipBridge](https://github.com/joonlab/clipbridge) `phone-battery`, `phone-photos` | 폰 배터리를 터미널·메뉴바(SwiftBar)에서 보고, 폰 사진을 둘러보고 원본을 받습니다(12월) |
 | 음성 메모 전사 | [galaxy-ondevice-stt](https://github.com/joonlab/galaxy-ondevice-stt) | 맥의 오디오를 폰의 Galaxy AI가 무료로 전사합니다. 삼성 기기 전용 |
 | 단축어 「주차 위치」 | [핀백](https://github.com/joonlab/pinback) | 한 번 눌러 저장, 차 블루투스가 끊기면 자동 저장(실제 차에서는 아직 못 재 봤습니다) |
 | 아이폰에는 없던 것 | [fold-cyberdeck](https://github.com/joonlab/fold-cyberdeck) · [폴드 에이전트](https://github.com/joonlab/fold-agent) · [cmux 모바일 관제실](https://github.com/joonlab/cmux-mobile-remote) · [Claude 기록](https://github.com/joonlab/fold-claude-history) · [android-cli-app-skill](https://github.com/joonlab/android-cli-app-skill) | 폰에서 맥 화면 조작, 폰 안의 에이전트, 맥 Claude Code 세션 관제·기록, 앱을 만드는 도구 |
+
+«12월» 이 붙은 기능은 2026년 12월에 넣은 것으로, 빌드와 자동 테스트까지만 확인했고 폰 실기 확인은 아직입니다. 폰에서 볼 항목은 ClipBridge 의 [docs/VERIFY.md](https://github.com/joonlab/clipbridge/blob/main/docs/VERIFY.md) 에 있습니다.
 
 ## 프로젝트
 
