@@ -65,7 +65,7 @@
 
 <!-- scripts/build_readme.py 가 projects.json 으로 만든 구간입니다. 직접 고치지 마세요. -->
 
-프로젝트 10개 · 분류 5개 · 카드 썸네일의 화면은 설명용 목업입니다.
+프로젝트 11개 · 분류 5개 · 카드 썸네일의 화면은 설명용 목업입니다. MacPilot 카드의 화면은 그 저장소 README 의 데모 영상 한 장면입니다.
 
 ### 연동 · Continuity
 
@@ -120,6 +120,16 @@
 <sub>A DeskPad fork that turns the Fold8 into a secondary Mac display, with connect, rotation and resolution in the menu bar.</sub><br>
 <sub>동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26 · Deskreen CE 3.2.16</sub>
 </td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/joonlab/MacPilot"><img src="docs/images/projects/macpilot.png" alt="MacPilot" width="400"></a><br>
+<b><a href="https://github.com/joonlab/MacPilot">MacPilot</a></b> <sub>· 2026-06-21 시작</sub><br>
+폰 브라우저에서 주소 하나를 열어 맥을 트랙패드·키보드·단축키 패널로 조작합니다. 폰에 앱을 깔지 않고, 화면 미러링·음량·밝기도 됩니다.<br>
+<sub>A Mac menu-bar helper that serves a web app, so any phone browser becomes a trackpad, keyboard and Stream-Deck-style shortcut deck, with screen mirroring and PIN pairing.</sub><br>
+<sub>동작 확인: iPhone 브라우저 · macOS 26 · 12월 보안 보강은 자동 테스트까지</sub>
+</td>
+<td width="50%" valign="top"></td>
 </tr>
 </table>
 
@@ -356,6 +366,7 @@ Unison 은 같은 LAN 에서 ClipBridge 에 없던 기능을 쓰는 데 의미�
      "ko": "한 줄 설명", "en": "One-line summary.", "status": "동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26",
      "started": "2026-10-01", "thumb": "docs/images/projects/new-app.png" }
    ```
+   썸네일이 목업이 아니면 `"thumb_note"` 에 한 문장을 적습니다. 카드 목록 첫 줄에 붙습니다. 저장소에 `docs/images/thumbnail.png` 가 없으면 썸네일을 이 저장소에서 만듭니다(MacPilot 은 `docs/mockups/projects/macpilot.html` 을 `mockup-kit/shot.mjs` 로 렌더해 800 x 450 으로 줄였습니다).
 3. 썸네일을 받아 오고 README를 다시 만듭니다.
    ```bash
    python3 scripts/build_readme.py --sync-thumbs <저장소들이 있는 폴더>   # 썸네일 복사 + README 갱신

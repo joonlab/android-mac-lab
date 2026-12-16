@@ -63,6 +63,18 @@
       "thumb": "docs/images/projects/deskpad-fold.png"
     },
     {
+      "name": "MacPilot",
+      "title": "MacPilot",
+      "repo": "https://github.com/joonlab/MacPilot",
+      "category": "디스플레이",
+      "ko": "폰 브라우저에서 주소 하나를 열어 맥을 트랙패드·키보드·단축키 패널로 조작합니다. 폰에 앱을 깔지 않고, 화면 미러링·음량·밝기도 됩니다.",
+      "en": "A Mac menu-bar helper that serves a web app, so any phone browser becomes a trackpad, keyboard and Stream-Deck-style shortcut deck, with screen mirroring and PIN pairing.",
+      "status": "동작 확인: iPhone 브라우저 · macOS 26 · 12월 보안 보강은 자동 테스트까지",
+      "started": "2026-06-21",
+      "thumb": "docs/images/projects/macpilot.png",
+      "thumb_note": "MacPilot 카드의 화면은 그 저장소 README 의 데모 영상 한 장면입니다."
+    },
+    {
       "name": "fold-agent",
       "title": "폴드 에이전트",
       "repo": "https://github.com/joonlab/fold-agent",
