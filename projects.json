@@ -12,9 +12,9 @@
       "title": "ClipBridge",
       "repo": "https://github.com/joonlab/clipbridge",
       "category": "연동",
-      "ko": "폰 앱 하나와 맥 서버 하나로 클립보드·파일·링크·알림·문자를 잇습니다. 맥→폰 클립보드는 복사만 하면 자동입니다.",
-      "en": "An Android app and a macOS server that bridge clipboard, files, links, notifications and SMS over Tailscale.",
-      "status": "동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26",
+      "ko": "폰 앱 하나와 맥 서버 하나로 클립보드(글·이미지)·파일·링크·알림·문자를 잇습니다. QR 로 페어링하고, 맥에서 폰 알림에 답장하고, 전화 받기·폰 찾기·사진 받기도 맥에서 합니다.",
+      "en": "An Android app and a macOS server that bridge clipboard (text and images), resumable file transfer, links, notifications with replies, calls, photos and SMS over Tailscale, paired by QR code.",
+      "status": "동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26 · 12월 기능은 빌드·자동 테스트까지",
       "started": "2026-09-20",
       "thumb": "docs/images/projects/clipbridge.png"
     },
@@ -63,11 +63,23 @@
       "thumb": "docs/images/projects/deskpad-fold.png"
     },
     {
+      "name": "MacPilot",
+      "title": "MacPilot",
+      "repo": "https://github.com/joonlab/MacPilot",
+      "category": "디스플레이",
+      "ko": "폰 브라우저에서 주소 하나를 열어 맥을 트랙패드·키보드·단축키 패널로 조작합니다. 폰에 앱을 깔지 않고, 화면 미러링·음량·밝기도 됩니다.",
+      "en": "A Mac menu-bar helper that serves a web app, so any phone browser becomes a trackpad, keyboard and Stream-Deck-style shortcut deck, with screen mirroring and PIN pairing.",
+      "status": "동작 확인: iPhone 브라우저 · macOS 26 · 12월 보안 보강은 자동 테스트까지",
+      "started": "2026-06-21",
+      "thumb": "docs/images/projects/macpilot.png",
+      "thumb_note": "MacPilot 카드의 화면은 그 저장소 README 의 데모 영상 한 장면입니다."
+    },
+    {
       "name": "fold-agent",
       "title": "폴드 에이전트",
       "repo": "https://github.com/joonlab/fold-agent",
       "category": "에이전트",
-      "ko": "말로 시키면 폰이 스스로 앱을 열고 누르고 답하는 안드로이드 에이전트입니다. 확인 게이트·재계획·사람 개입이 붙어 있습니다.",
+      "ko": "말로 시키면 폰이 스스로 앱을 열고 누르고 답하는 안드로이드 에이전트입니다. 실행 전 확인 창·재계획·사람 개입이 붙어 있습니다.",
       "en": "A Claude Code–style agent on the phone: accessibility, on-device speech and an LLM tool loop with confirm gates, re-planning and human takeover.",
       "status": "동작 확인: Galaxy Z Fold8 (Android 17) · macOS 26",
       "started": "2026-09-26",

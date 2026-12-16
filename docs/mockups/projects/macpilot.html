@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="shot" content="w=1600,h=900,scale=2">
+<title>MacPilot 카드 썸네일</title>
+<link rel="stylesheet" href="https://mockup-kit.invalid/kit.css">
+<script src="https://mockup-kit.invalid/kit.js"></script>
+<!-- 오른쪽 화면은 MacPilot 저장소 README 의 데모 영상(docs/macpilot-demo.gif) 한 장면을 그대로 쓴다. -->
+<style>
+  .app-macpilot { --accent-l: #A50034; --accent-d: #E14C74; --on-accent: #FFFFFF; }
+  .lefty { position:absolute; left:96px; top:0; bottom:0; width:760px; display:flex; flex-direction:column; justify-content:center; gap:18px; color:var(--mac-text); }
+  .lefty h1 { margin:0; font-size:72px; line-height:80px; letter-spacing:-1.5px; }
+  .lefty .one { font-size:30px; line-height:40px; font-weight:700; }
+  .lefty .sub { font-size:19px; line-height:30px; color:var(--mac-dim); }
+  .chips2 { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+  .r { position:absolute; right:230px; top:0; bottom:0; display:flex; align-items:center; }
+  .phone { padding:12px; border-radius:52px; background:#111114; box-shadow:0 30px 60px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.25); }
+  .phone img { display:block; height:720px; border-radius:40px; }
+</style>
+</head><body>
+<div class="canvas thumb desk-accent app-macpilot">
+  <div class="lefty">
+    <h1>MacPilot</h1>
+    <div class="one">폰 브라우저로 맥을 조작합니다</div>
+    <div class="sub">트랙패드 · 키보드 · 단축키 패널 · 화면 미러링.<br>폰에는 앱을 깔지 않고 주소 하나만 엽니다.</div>
+    <div class="chips2"><span class="tag accent">웹 앱</span><span class="tag accent">맥 메뉴바 헬퍼</span><span class="tag accent">Swift</span><span class="tag accent">PIN 페어링</span></div>
+  </div>
+  <div class="r"><div class="phone"><img src="macpilot-screen.png" alt=""></div></div>
+</div>
+</body></html>

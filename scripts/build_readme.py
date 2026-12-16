@@ -14,6 +14,7 @@ README.md 안의 두 표식 사이만 바꾸고 나머지 본문은 건드리지
                                                          # docs/images/projects/<name>.png 로 줄여 복사
 
 새 프로젝트를 추가할 때는 projects.json 의 "projects" 배열에 한 항목을 넣고 이 스크립트를 돌린다.
+썸네일이 목업이 아니면 선택 필드 "thumb_note" 에 한 문장을 적는다(카드 구간 첫 줄 뒤에 붙는다).
 표준 라이브러리만 쓴다(썸네일 축소는 Pillow 가 있으면 Pillow, 없으면 macOS sips, 둘 다 없으면 그대로 복사).
 """
 from __future__ import annotations
@@ -75,7 +76,9 @@ def cell(p: dict) -> str:
 def render(data: dict) -> str:
     projects = data["projects"]
     out = [START, "", f"<!-- scripts/build_readme.py 가 projects.json 으로 만든 구간입니다. 직접 고치지 마세요. -->", ""]
-    out.append(f"프로젝트 {len(projects)}개 · 분류 {len(data['categories'])}개 · 카드 썸네일의 화면은 설명용 목업입니다.")
+    notes = " ".join(p["thumb_note"] for p in projects if p.get("thumb_note"))
+    line = f"프로젝트 {len(projects)}개 · 분류 {len(data['categories'])}개 · 카드 썸네일의 화면은 설명용 목업입니다."
+    out.append(f"{line} {notes}" if notes else line)
     out.append("")
     for c in data["categories"]:
         group = [p for p in projects if p["category"] == c["id"]]
