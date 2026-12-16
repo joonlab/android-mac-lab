@@ -248,28 +248,31 @@ flowchart LR
   M3 -. "새 파일 감지" .-> M2
 ```
 
-- **Tailscale** — 폰과 맥 두 대를 한 사설망에 묶습니다. 맥 쪽 서버는 Tailscale 주소나 127.0.0.1(+ `tailscale serve`)에만 열고, 인증 방식은 저장소마다 다릅니다(아래 «보안 모델 한눈에»). 같은 와이파이에 있지 않아도, 폰과 맥이 수백 km 떨어져 있어도 같은 주소로 닿습니다. 집 와이파이는 2.4GHz에서 5GHz로 옮겼더니 폰–맥 ping 평균이 17.6ms에서 11.9ms로 줄었습니다.
+- **Tailscale** — 폰과 맥 두 대를 한 사설망에 묶습니다. 맥 쪽 서버는 Tailscale 주소나 127.0.0.1(+ `tailscale serve`)에만 열고, 인증 방식은 저장소마다 다릅니다(아래 [보안 모델 한눈에](#보안-모델-한눈에)). MacPilot 만 예외로 LAN 에 엽니다. 같은 와이파이에 있지 않아도, 폰과 맥이 수백 km 떨어져 있어도 같은 주소로 닿습니다. 집 와이파이는 2.4GHz에서 5GHz로 옮겼더니 폰–맥 ping 평균이 17.6ms에서 11.9ms로 줄었습니다.
 - **무선 adb** — 처음 한 번 USB로 `adb tcpip 5555` 를 하거나 무선 디버깅 페어링을 합니다. 접속 주소는 mDNS → 핫스팟 게이트웨이 → Tailscale 순서로 찾습니다(ClipBridge의 `lib-device.sh`). 원칙 1대로 개발·설치·일회성 자동화에만 씁니다.
 - **Syncthing** — 폰의 Syncthing-Fork가 녹음 폴더를 보내기 전용으로, 맥이 받기 전용으로 동기화합니다. 첫 동기화에서 녹음 약 190개(3.88GB)가 넘어왔습니다. 새 녹음을 감지해 폰이 쉬는 동안 전사하는 대기열(galaxy-ondevice-stt의 `stt-queue`)도 만들었지만, 새 녹음이 실제로 자동 전사된 기록은 아직 확인하지 못했습니다.
 - **Claude Code** — 모든 앱은 Android Studio 없이 터미널에서 Gradle로 빌드했습니다. 그 방법을 [android-cli-app-skill](https://github.com/joonlab/android-cli-app-skill)로 정리해 두었습니다.
 
 ## 보안 모델 한눈에
 
-모두 «내 tailnet 안의 내 기기»를 전제로 합니다. 저장소마다 어디에 열고, 무엇으로 암호화하고, 누구를 받는지가 다릅니다. 각 칸은 해당 저장소 README 의 «보안 모델» 절을 요약한 것이고, 자세한 내용과 나머지 한계는 그 절에 있습니다(`feat/unison-followup` 브랜치 기준).
+MacPilot 을 빼면 모두 "내 tailnet 안의 내 기기"를 전제로 합니다. MacPilot 은 같은 Wi-Fi 에서도 쓰도록 만들어 LAN 에 열고, 믿을 수 없는 망에서는 PIN 페어링을 켜는 방식입니다. 저장소마다 어디에 열고, 무엇으로 암호화하고, 누구를 받는지가 다릅니다. 각 칸은 해당 저장소 README 의 "보안 모델" 절을 요약한 것이고, 자세한 내용과 나머지 한계는 그 절에 있습니다(`feat/unison-followup` 브랜치 2차 보강 기준).
 
 | 저장소 | 어디에 여나 | 암호화 | 인증 | 알려진 한계 |
 |---|---|---|---|---|
-| [ClipBridge](https://github.com/joonlab/clipbridge#보안-모델) | 맥 `clipd` 8787·폰 수신 서버 8788 을 Tailscale 주소(100.64.0.0/10) 하나에만 엽니다. 없으면 열지 않습니다 | 앱 계층은 평문 HTTP, 구간 암호화는 Tailscale(WireGuard) | `X-ClipBridge-Token` 헤더. 폰은 QR 페어링 때 받은 기기별 토큰, 맥 CLI 는 설정 파일 토큰. `?token=` 은 403. 토큰 없이 받는 곳은 `GET /health`(`{"ok":true}` 만)와 `POST /pair` | 앱 계층 TLS 없음. 일부 CLI 는 토큰을 `curl` 인자에 실어 `ps` 로 보임. 토큰 시도 횟수 제한은 페어링 코드에만 있음. 무선 adb 5555 와 `screen2` 의 Deskreen 3131 은 Tailscale 밖에도 열림 |
-| [foldmic](https://github.com/joonlab/foldmic#보안-모델) | foldmicd 는 127.0.0.1:7798, 바깥은 `tailscale serve` HTTPS 8798. 소리는 무선 adb 로 받음 | HTTPS(Tailscale 발급 인증서) + WireGuard | 기본은 없음(tailnet 신뢰). `FOLDMICD_TOKEN` 을 걸면 Bearer 토큰 | 토큰이 APK 안에 들어감. 무선 디버깅(5555)을 켜 둬야 함. 켜 둔 동안 폰 마이크가 열려 있음 |
-| [fold-cyberdeck](https://github.com/joonlab/fold-cyberdeck#보안-모델) | deckd UDP 8790 을 Tailscale 주소에 엽니다. 못 찾으면 127.0.0.1. 0.0.0.0 은 `--bind 0.0.0.0` 을 직접 줄 때만(경고 출력) | UDP 평문, 구간 암호화는 WireGuard | 패킷마다 `SHA-256(토큰)` 앞 8바이트 태그, 마지막으로 HELLO 한 기기 하나만 세션 주인 | 태그가 고정이라 패킷을 엿볼 수 있는 쪽은 재사용 가능. 토큰을 아는 tailnet 기기는 맥 전체를 조작 |
-| [DeskPad Fold](https://github.com/joonlab/deskpad-fold#보안-모델) | 새 포트를 열지 않습니다. DevTools 9333 은 127.0.0.1. 뷰어 서버는 Deskreen CE 가 맥의 LAN·tailnet 주소에 엶 | 링크는 `http://`. Tailscale 주소로 열면 그 구간만 WireGuard | 링크 속 방 ID + Deskreen «허용». 이 앱이 ⌘L 뒤 3분 동안 대신 누름 | 3분 동안 처음 들어온 기기가 내 폰인지 확인하지 않음. 같은 맥 안의 명령 채널은 인증 없음. 폰은 보기 전용 |
-| [폴드 에이전트](https://github.com/joonlab/fold-agent#보안-모델) | 폰 앱이 포트를 열지 않습니다. LLM 엔드포인트와 홈 서버(`https://` 만)로 나가는 연결뿐 | 홈 서버는 HTTPS | LLM 키·홈 서버 토큰은 앱 전용 저장소에 두고 백업에서 뺌. 되돌리기 어려운 동작은 확인 창(90초). 알림에서 시작하는 실행은 `IntentGuard` 서명 인텐트만 | 키는 평문 저장. 읽은 화면 내용이 LLM 으로 감 |
-| [cmux 모바일 관제실](https://github.com/joonlab/cmux-mobile-remote#보안-모델) | 에이전트 7797·미리보기 프록시 7795 는 127.0.0.1, 바깥은 `tailscale serve` HTTPS 8797 | HTTPS + WireGuard | 로그인 없음(tailnet 신뢰). 쓰기는 `CMR_SEND` 로 정하고 기본 `off`, `allowlist` 는 정한 탭에만 | `on` 이면 tailnet 기기 누구나 셸 명령을 보낼 수 있음. 미리보기 프록시도 인증 없음 |
+| [ClipBridge](https://github.com/joonlab/clipbridge#보안-모델) | 맥 `clipd` 8787·폰 수신 서버 8788 을 Tailscale 주소(100.64.0.0/10) 하나에만 엽니다. 없으면 열지 않습니다 | 앱 계층은 평문 HTTP, 구간 암호화는 Tailscale(WireGuard) | `X-ClipBridge-Token` 헤더. 폰은 QR 페어링으로 받은 기기별 토큰을 Keystore 에 암호화해 둠(QR 에는 토큰이 없고, 코드가 맞으면 `POST /pair` 응답으로 받음). 맥 CLI 는 설정 파일 토큰을 파일 디스크립터로 넘겨 `ps` 에 안 보임. `?token=` 은 403. 토큰 없이 받는 곳은 `GET /health`(`{"ok":true}` 만)와 `POST /pair` | 앱 계층 TLS 없음. 맥 쪽 토큰은 평문 파일(권한 600). 토큰 시도 횟수 제한은 페어링 코드에만 있음. `CLIPBRIDGE_OPEN_SCHEMES` 에 넣은 앱 스킴은 토큰을 가진 쪽이 맥에서 열 수 있고, 폰에 **전화 걸기** 권한을 주면 아무 번호로 걸 수 있음. 무선 adb 5555 와 `screen2` 의 Deskreen 3131 은 Tailscale 밖에도 열림 |
+| [foldmic](https://github.com/joonlab/foldmic#보안-모델) | foldmicd 는 127.0.0.1:7798, 바깥은 `tailscale serve` HTTPS 8798. 소리는 무선 adb 로 받음 | HTTPS(Tailscale 발급 인증서) + WireGuard | 기본은 없음(tailnet 신뢰). `FOLDMICD_TOKEN` 을 걸면 Bearer 토큰. 다시 켜기(watchdog)는 기본 꺼짐이고, 켜 두어도 마지막 요청이 on 일 때만 다시 켬 | 토큰이 APK 안에 들어감. 무선 디버깅(5555)을 켜 둬야 함. 켜 둔 동안 폰 마이크가 열려 있음 |
+| [fold-cyberdeck](https://github.com/joonlab/fold-cyberdeck#보안-모델) | deckd UDP 8790 을 utun 인터페이스의 Tailscale 주소에 엽니다. 핫스팟 en0 에 붙은 같은 대역 주소는 쓰지 않고, 못 찾으면 127.0.0.1. 0.0.0.0 은 `--bind 0.0.0.0` 을 직접 줄 때만(경고 출력). 시험 모드는 127.x 에만 | UDP 평문, 구간 암호화는 WireGuard | 패킷마다 `SHA-256(토큰)` 앞 8바이트 태그, 마지막으로 HELLO 한 기기 하나만 세션 주인 | 태그가 고정이라 패킷을 엿볼 수 있는 쪽은 재사용 가능. 토큰을 아는 tailnet 기기는 맥 전체를 조작 |
+| [DeskPad Fold](https://github.com/joonlab/deskpad-fold#보안-모델) | 새 포트를 열지 않습니다. DevTools 9333 은 127.0.0.1. 뷰어 서버는 Deskreen CE 가 맥의 LAN·tailnet 주소에 엶 | 링크는 `http://`. Tailscale 주소로 열면 그 구간만 WireGuard | 링크 속 방 ID + Deskreen 의 **허용**. 이 앱이 ⌘L 뒤 3분 동안 대신 누름 | 3분 동안 처음 들어온 기기가 내 폰인지 확인하지 않음. 같은 맥 안의 명령 채널은 인증 없음. 폰은 보기 전용 |
+| [폴드 에이전트](https://github.com/joonlab/fold-agent#보안-모델) | 폰 앱이 포트를 열지 않습니다. LLM 엔드포인트와 홈 서버(`https://` 만)로 나가는 연결뿐 | 홈 서버는 HTTPS | LLM 키·홈 서버 토큰은 Android Keystore(AES-GCM)로 암호화해 앱 전용 저장소에 두고 백업에서 뺌(예전 평문은 처음 열 때 옮기고 지움). 되돌리기 어려운 동작은 확인 창(90초). 알림에서 시작하는 실행은 `IntentGuard` 서명 인텐트만 | 읽은 화면 내용이 LLM 으로 감. 루팅된 기기에서 앱 프로세스 안의 코드는 복호화된 값을 읽을 수 있음. 새 폰으로 옮기면 키를 다시 넣어야 함 |
+| [cmux 모바일 관제실](https://github.com/joonlab/cmux-mobile-remote#보안-모델) | 에이전트 7797·미리보기 프록시 7795 는 127.0.0.1, 바깥은 `tailscale serve` HTTPS 8797 | HTTPS + WireGuard | 로그인 없음(tailnet 신뢰). 쓰기는 `CMR_SEND` 로 정하고 기본 `off`, `allowlist` 는 정한 탭에만. 작업 폴더 읽기는 `CMR_READ`(기본 `on`, `off` 면 403), 미리보기는 `CMR_PREVIEW_PORTS` 허용 목록 안 포트만. 비밀 파일은 이름만 보이고 내용·diff 는 보내지 않음 | `CMR_SEND=on` 이면 tailnet 기기 누구나 셸 명령을 보낼 수 있음. 미리보기 프록시는 인증이 없어 허용 목록 안 dev 서버는 tailnet 기기가 볼 수 있음 |
 | [Claude 기록](https://github.com/joonlab/fold-claude-history#보안-모델) | 에이전트 7797 은 127.0.0.1, 바깥은 `tailscale serve` HTTPS 8797 | HTTPS + WireGuard | 로그인 없음(tailnet 신뢰). 이어가기는 `send` 가 `on` 일 때만 | tailnet 기기는 이 맥의 Claude Code 대화 기록 전부를 읽을 수 있음 |
+| [MacPilot](https://github.com/joonlab/MacPilot#보안-모델) | 헬퍼 8765 를 맥의 모든 인터페이스에 엽니다. 같은 Wi-Fi·LAN 기기와, Tailscale 을 켰다면 tailnet 기기가 닿음 | 평문 HTTP·WebSocket. Tailscale 주소로 열면 그 구간만 WireGuard | 기본은 없음. **PIN 페어링**을 켜면 6자리 PIN(`POST /pair` 본문, 주소별 5번 틀리면 잠금, 전체 시간당 30번) 뒤 HMAC 쿠키. WebSocket 은 `Origin` 의 호스트가 `Host` 와 같을 때만 연결(늘 켜짐) | 페어링이 꺼져 있으면 닿는 기기 누구나 맥 입력·앱 열기를 할 수 있음. 같은 Wi-Fi 에서 쿠키를 엿들을 수 있음. PIN·쿠키용 비밀 키는 맥 설정에 평문. Windows 헬퍼에는 횟수 제한·Origin 검사가 아직 없음 |
 
 나머지 세 저장소는 따로 여는 서버가 없습니다. galaxy-ondevice-stt 는 무선 adb 로만 폰을 다루고, 핀백은 맥과 통신하지 않으며, android-cli-app-skill 은 빌드·설치 도구입니다. 무선 adb(5555)를 열어 둔 동안에는 adb 의 RSA 키 승인만이 그 포트를 막습니다.
 
 tailnet 을 다른 사람과 같이 쓴다면 Tailscale ACL 로 위 포트를 내 기기끼리만 열어 두세요.
+
+보안 문제는 GitHub 저장소의 Security 탭 → Report a vulnerability(비공개 제보)로 알려 주세요.
 
 ## 타임라인
 
