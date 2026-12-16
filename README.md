@@ -47,15 +47,15 @@
 | 연속성 카메라 (카메라) | [ClipBridge](https://github.com/joonlab/clipbridge) `phone-cam` + OBS 가상 카메라 | 폰 카메라가 맥 웹캠이 됩니다. 화상회의 실제 통화는 아직 확인하지 못했습니다 |
 | 연속성 카메라 (마이크) | [foldmic](https://github.com/joonlab/foldmic) | 폰 마이크가 맥의 시스템 기본 입력이 됩니다. 멀리 떨어져 있어도 됩니다. 소리가 멈추면 스스로 다시 붙고, 다섯 번 실패하면 원래 입력으로 돌아갑니다 |
 | 맥에서 문자·알림 보기 | [ClipBridge](https://github.com/joonlab/clipbridge) 알림 미러링, `phone-sms` | 알림은 맥 알림센터로. 맥에 alerter 가 있으면 답장·버튼·닫기를 폰에 그대로 하고, 폰에서 지운 알림은 맥에서도 사라집니다(12월). 문자는 읽기·검색까지, 발송은 확인 절차만 만들었습니다 |
-| 맥에서 전화 받기 | [ClipBridge](https://github.com/joonlab/clipbridge) 통화 알림, `phone-call` | 전화가 오면 맥 알림의 «받기»·«거절», 통화 중엔 «끊기». 통화 소리는 폰에 남습니다. 걸기는 폰 다이얼러에 번호만 채웁니다(12월, 삼성 다이얼러 실기 미확인) |
+| 맥에서 전화 받기 | [ClipBridge](https://github.com/joonlab/clipbridge) 통화 알림, `phone-call` | 전화가 오면 맥 알림의 **받기**·**거절**, 통화 중엔 **끊기**. 통화 소리는 폰에 남습니다. 걸기는 **전화 걸기** 권한이 있으면 바로, 없으면 폰 다이얼러에 번호만 채웁니다(12월, 삼성 다이얼러 실기 미확인) |
 | Handoff (링크) | [ClipBridge](https://github.com/joonlab/clipbridge) 공유 시트 「맥에서 열기」, `link2phone` | 폰에서 공유한 링크를 맥 브라우저로(12월), 맥 링크를 폰으로 |
 | 나의 찾기 「사운드 재생」 | [ClipBridge](https://github.com/joonlab/clipbridge) `phone-ring` | 맥에서 폰 알람을 최대 볼륨으로 울리고 손전등을 깜빡입니다. 같은 tailnet 에 있어야 합니다(12월) |
-| 맥 배터리 위젯, 사진 가져오기 | [ClipBridge](https://github.com/joonlab/clipbridge) `phone-battery`, `phone-photos` | 폰 배터리를 터미널·메뉴바(SwiftBar)에서 보고, 폰 사진을 둘러보고 원본을 받습니다(12월) |
+| 맥 배터리 위젯, 사진 가져오기 | [ClipBridge](https://github.com/joonlab/clipbridge) `phone-battery`, `phone-photos` | 폰 배터리를 터미널·메뉴바(SwiftBar)에서 보고, 폰 사진·동영상을 둘러보고 원본을 받습니다(12월) |
 | 음성 메모 전사 | [galaxy-ondevice-stt](https://github.com/joonlab/galaxy-ondevice-stt) | 맥의 오디오를 폰의 Galaxy AI가 무료로 전사합니다. 삼성 기기 전용 |
 | 단축어 「주차 위치」 | [핀백](https://github.com/joonlab/pinback) | 한 번 눌러 저장, 차 블루투스가 끊기면 자동 저장(실제 차에서는 아직 못 재 봤습니다) |
 | 아이폰에는 없던 것 | [fold-cyberdeck](https://github.com/joonlab/fold-cyberdeck) · [폴드 에이전트](https://github.com/joonlab/fold-agent) · [cmux 모바일 관제실](https://github.com/joonlab/cmux-mobile-remote) · [Claude 기록](https://github.com/joonlab/fold-claude-history) · [android-cli-app-skill](https://github.com/joonlab/android-cli-app-skill) | 폰에서 맥 화면 조작, 폰 안의 에이전트, 맥 Claude Code 세션 관제·기록, 앱을 만드는 도구 |
 
-«12월» 이 붙은 기능은 2026년 12월에 넣은 것으로, 빌드와 자동 테스트까지만 확인했고 폰 실기 확인은 아직입니다. 폰에서 볼 항목은 ClipBridge 의 [docs/VERIFY.md](https://github.com/joonlab/clipbridge/blob/main/docs/VERIFY.md) 에 있습니다.
+"12월"이 붙은 기능은 2026년 12월에 넣은 것으로, 빌드와 자동 테스트까지만 확인했고 폰 실기 확인은 아직입니다. 폰에서 볼 항목은 ClipBridge 의 [docs/VERIFY.md](https://github.com/joonlab/clipbridge/blob/main/docs/VERIFY.md) 에 있습니다.
 
 ## 프로젝트
 
@@ -308,47 +308,53 @@ tailnet 을 다른 사람과 같이 쓴다면 Tailscale ACL 로 위 포트를 �
 
 ### 기능 대조 요약
 
-12월 보강 뒤 기준입니다. 이 랩 쪽에서 12월에 넣은 기능은 빌드와 자동 테스트까지만 확인했고 폰 실기 확인은 아직입니다(표에 «12월» 로 표시).
+12월 보강 뒤 기준입니다. 이 랩 쪽에서 12월에 넣은 기능은 빌드와 자동 테스트까지만 확인했고 폰 실기 확인은 아직입니다(표에 "12월"로 표시).
 
 | 기능 | Unison | 이 랩 |
 |---|---|---|
 | 닿는 범위 | 같은 LAN | tailnet 안이면 다른 망·다른 나라도 |
-| 페어링·암호화 | QR 페어링, 상호 TLS 1.3, 지문 고정 | ClipBridge 는 QR 페어링으로 기기별 토큰(12월). 암호화는 Tailscale(WireGuard)에 맡기고 앱 계층 TLS 는 없음 |
+| 페어링·암호화 | QR 페어링, 상호 TLS 1.3, 지문 고정 | ClipBridge 는 QR 페어링으로 기기별 토큰(12월). QR 에는 토큰이 없고, 코드가 맞으면 맥이 응답으로 건넴. 암호화는 Tailscale(WireGuard)에 맡기고 앱 계층 TLS 는 없음 |
 | 클립보드 | 맥→폰 자동, 폰→맥 수동, 이미지 포함 | 같음. 이미지는 12월 |
-| 파일 이어받기·SHA-256 확인 | 있음 | ClipBridge(12월) |
-| 알림 미러링·답장·버튼·삭제 동기화 | 있음 | ClipBridge. 답장·버튼·삭제 동기화는 12월이고 맥에 alerter 가 필요 |
-| 통화 받기·거절·끊기 | 있음, 발신도 앱에서 | ClipBridge(12월). 걸기는 폰 다이얼러에 번호만 채움 |
-| 사진 둘러보기·미디어 제어·폰 찾기 벨·배터리 | 있음 | ClipBridge(12월) |
-| 폰 링크를 맥에서 열기 | 있음 | ClipBridge 공유 시트 «맥에서 열기»(12월) |
+| 파일 이어받기·SHA-256 확인 | 있음 | ClipBridge(12월). 보내는 중 원본이 바뀌면 캐시에 복사해 다시 보냄 |
+| 알림 미러링·답장·버튼·삭제 동기화 | 있음 | ClipBridge. 답장·버튼·닫기·본문 누르기(폰에서 그 앱 열기)·삭제 동기화는 12월이고 맥에 alerter 가 필요 |
+| 통화 받기·거절·끊기 | 있음, 발신도 앱에서 | ClipBridge(12월). 울리는 중 맥 알림을 닫으면 거절. 걸기는 **전화 걸기** 권한이 있으면 바로, 없으면 폰 다이얼러에 번호만 채움 |
+| 사진 둘러보기·미디어 제어·폰 찾기 벨·배터리 | 있음 | ClipBridge(12월). 사진 둘러보기에 동영상 포함 |
+| 폰 링크를 맥에서 열기 | 있음 | ClipBridge 공유 시트 "맥에서 열기"(12월). 웹 주소와, 맥 설정에 넣은 앱 주소(회의·메신저 앱 등) |
 | 폰 화면을 맥에서 보고 조작 | MediaProjection·접근성 서비스 | ClipBridge `phone`(scrcpy, 무선 adb 필요) |
 | 문자 | 없음 | ClipBridge 읽기·검색, 보내기는 확인 절차만 |
-| 맥 화면을 폰에서, 폰을 맥 보조모니터로 | 없음 | fold-cyberdeck, DeskPad Fold |
+| 맥 화면을 폰에서, 폰을 맥 보조모니터로 | 없음 | fold-cyberdeck, MacPilot(폰 브라우저), DeskPad Fold |
 | 폰 마이크·카메라를 맥에서, 온디바이스 전사 | 없음 | foldmic, ClipBridge `phone-cam`, galaxy-ondevice-stt |
 | 폰 안의 에이전트, Claude Code 세션 관제 | 없음 | 폴드 에이전트, cmux 모바일 관제실, Claude 기록 |
+| 양쪽 구현을 같은 표본으로 시험, E2E | 있음 | ClipBridge 프로토콜 표본과 양방향 `scripts/e2e.sh`, fold-cyberdeck `run.sh e2e`, MacPilot 서버 코드 검사(12월) |
 | 설치 | 앱 두 개 설치 후 QR | 소스에서 빌드해 사이드로드 |
 
 ### Unison 을 참고해 넣은 것
 
-비교한 뒤 2026년 12월에 각 저장소의 `feat/unison-followup` 브랜치에 넣은 것입니다. Unison 코드의 구조를 따라 쓴 파일은 해당 저장소 NOTICE 에 Unison 의 MIT 라이선스와 함께 적었습니다.
+비교한 뒤 2026년 12월에 각 저장소의 `feat/unison-followup` 브랜치에 두 차례(12/10, 12/16) 넣은 것입니다. Unison 코드의 구조를 따라 쓴 파일은 해당 저장소 NOTICE 에 Unison 의 MIT 라이선스와 함께 적었습니다.
 
 **Unison 의 구조를 참고해 새로 쓴 것**
 
 - ClipBridge: 페어링 QR 읽기(`QrScanner.kt`·`QrDecode.kt`), 맥에서 알림에 답장·버튼·닫기, 끊겨도 이어지는 파일 전송과 SHA-256 확인, 미디어 제어, 폰 찾기 벨, 사진 둘러보기, 통화 받기·거절·끊기.
-- fold-cyberdeck: 송신 대기열 제한. 대기열이 300ms 넘게 밀리면 영상을 다음 키프레임까지 버리고 키프레임을 다시 요청합니다(`SendPolicy.swift`).
+- fold-cyberdeck: 송신 대기열 제한. 대기열이 300ms 넘게 밀리면 영상을 다음 키프레임까지 버리고 키프레임을 다시 요청합니다(`SendPolicy.swift`). 2차에서 기준을 키프레임 크기에 맞춰 늘려, 큰 키프레임 때문에 버리기와 재요청이 되풀이되던 경우를 막았습니다.
 
 **비교에서 드러난 점을 이 랩 방식으로 고친 것**
 
 - 보안 기본값
-  - ClipBridge: Tailscale 주소를 못 찾으면 0.0.0.0 에 열던 폴백을 없앴습니다. `?token=` 을 403 으로 거절하고, 토큰 없는 `/health` 는 `{"ok":true}` 만 줍니다. 다른 앱이 폰 클립보드를 덮어쓸 수 있던 `ClipReceiver` 를 닫았습니다. 빌드 때 APK 에 넣던 공유 토큰 대신 QR 페어링으로 기기별 토큰을 받아 Android Keystore 로 암호화해 둡니다.
-  - fold-cyberdeck: deckd 의 기본 바인딩을 0.0.0.0 에서 Tailscale 주소(없으면 127.0.0.1)로 바꿨습니다.
-  - 폴드 에이전트: 릴리스 빌드에서 adb 시험용 extra 를 지우고, 알림에서 시작하는 실행은 앱이 서명한 인텐트만 받습니다(`IntentGuard`).
-  - cmux 모바일 관제실: allowlist 모드에서 새 워크스페이스와 이어가기를 기본으로 막았고, 모르는 `CMR_SEND` 값은 off 로 봅니다. Claude 기록도 `send` 가 `on` 일 때만 이어가기를 엽니다.
+  - ClipBridge: Tailscale 주소를 못 찾으면 0.0.0.0 에 열던 폴백을 없앴습니다. `?token=` 을 403 으로 거절하고, 토큰 없는 `/health` 는 `{"ok":true}` 만 줍니다. 다른 앱이 폰 클립보드를 덮어쓸 수 있던 `ClipReceiver` 를 닫았습니다. 빌드 때 APK 에 넣던 공유 토큰 대신 QR 페어링으로 기기별 토큰을 받아 Android Keystore 로 암호화해 둡니다. 2차에서 QR 에서 토큰을 빼고 코드가 맞을 때 `POST /pair` 응답으로만 건네게 했고, 맥 CLI 가 토큰을 `curl` 인자에 싣지 않게 해 `ps` 에 보이지 않습니다. 맥에서 여는 앱 스킴은 설정에 넣은 것만 열고, `file`·`javascript` 처럼 파일을 열거나 코드를 돌리는 스킴은 늘 막습니다.
+  - fold-cyberdeck: deckd 의 기본 바인딩을 0.0.0.0 에서 Tailscale 주소(없으면 127.0.0.1)로 바꿨습니다. 2차에서 Tailscale 주소는 utun 인터페이스에 붙은 것만 보게 해, 휴대폰 핫스팟의 같은 대역 주소에는 열지 않습니다.
+  - 폴드 에이전트: 릴리스 빌드에서 adb 시험용 extra 를 지우고, 알림에서 시작하는 실행은 앱이 서명한 인텐트만 받습니다(`IntentGuard`). 2차에서 LLM 키와 홈 서버 토큰을 Android Keystore 로 암호화해 저장하고, 예전 평문은 처음 열 때 옮기고 지웁니다.
+  - cmux 모바일 관제실: allowlist 모드에서 새 워크스페이스와 이어가기를 기본으로 막았고, 모르는 `CMR_SEND` 값은 off 로 봅니다. Claude 기록도 `send` 가 `on` 일 때만 이어가기를 엽니다. 2차에서 작업 폴더 읽기를 끄는 `CMR_READ`, 미리보기가 열 포트를 정하는 `CMR_PREVIEW_PORTS` 를 넣고, 비밀 파일 규칙을 데이터베이스·키 파일·`.git/config` 같은 경로까지 넓혔습니다. 폴더 경로로 diff 를 요청하면 그 아래 비밀 파일 변경이 걸러지지 않던 문제도 고쳤습니다.
+  - foldmic: 다시 켜기(watchdog)를 기본으로 끄고, 터미널에서 끄거나 켜기에 실패한 경우에는 다시 켜지 않게 했습니다.
+  - MacPilot: PIN 을 주소별 5번(틀릴수록 잠금이 길어짐)·전체 시간당 30번으로 제한하고, PIN 은 `POST` 본문으로만 받습니다. 쿠키는 맥에만 있는 비밀 키로 만든 HMAC 이라 PIN 후보로 미리 계산할 수 없습니다. WebSocket 은 `Origin` 의 호스트가 `Host` 와 같을 때만 엽니다.
+  - iOS 앱이 있는 저장소(폴드 에이전트·cmux 모바일 관제실·Claude 기록·fold-cyberdeck): Apple 팀 ID 를 저장소에 두지 않고, gitignore 된 `ios/Local.xcconfig` 를 `#include?` 로 읽습니다. 파일이 없어도 빌드는 됩니다.
 - 양쪽 구현을 같은 표본으로 시험하기
-  - ClipBridge: `protocol/fixtures` 의 요청·응답 표본을 맥(파이썬)과 폰(Kotlin JVM) 테스트가 같이 읽고, `scripts/e2e.sh` 가 시험 모드 `clipd` 와 폰 쪽 코드로 페어링부터 파일 이어받기까지 돌립니다.
+  - ClipBridge: `protocol/fixtures` 의 요청·응답 표본을 맥(파이썬)과 폰(Kotlin JVM) 테스트가 같이 읽습니다. 2차에서 표본을 `protocol/gen_fixtures.py` 로 만들고 `--check` 로 손으로 고친 표본을 잡게 했습니다. 폰 서버의 요청 처리를 Android 의존이 없는 `PhoneHttpCore` 로 떼어 내, `scripts/e2e.sh` 가 폰→맥(페어링부터 파일 이어받기까지)과 맥→폰(알림 답장·통화 명령·클립보드·파일 이어받기)을 모두 돌립니다.
+  - fold-cyberdeck: deckd 시험 모드(127.0.0.1 만, 가짜 입력·가짜 음소거·합성 프레임)와 `run.sh e2e` 로 바인딩, 정상 송출, 대기열이 밀릴 때의 동작을 확인합니다.
+  - MacPilot: 실제 서버 코드를 127.0.0.1 빈 포트에 띄워 PIN·잠금·Origin 검사를 확인하는 node 검사를 넣었습니다.
   - cmux 모바일 관제실과 Claude 기록: 두 저장소에 같이 들어 있는 공용 코드 35개 파일을 `scripts/check-shared.sh` 로 대조하고, 공용 표본으로 같은 결과를 내는지 시험합니다.
 - 그 밖
-  - ClipBridge: 맥 `clipd` 를 스레드 서버로 바꿔 큰 파일을 받는 동안에도 다른 요청이 기다리지 않게 했습니다.
-  - fold-cyberdeck: README 의 «net 6~9ms» 가 PING→PONG 왕복 시간이고, 화면이 바뀌어 보이기까지의 지연은 아직 재지 않았다고 고쳐 적었습니다.
+  - ClipBridge: 맥 `clipd` 를 스레드 서버로 바꿔 큰 파일을 받는 동안에도 다른 요청이 기다리지 않게 했습니다. 2차에서 맥 알림 본문을 누르면 폰에서 그 앱 화면을 열고, 답장 뒤 10초 동안 그 알림을 통째로 막던 것을 내 답장이 되돌아온 갱신만 거르게 바꿨습니다. 폰 찾기 벨이 울리다 앱이 죽어도 다음 실행 때 알람 볼륨을 되돌립니다.
+  - fold-cyberdeck: README 의 "net 6~9ms" 가 PING→PONG 왕복 시간이고, 화면이 바뀌어 보이기까지의 지연은 아직 재지 않았다고 고쳐 적었습니다. Unison 과는 별개로, 덮개를 닫은 맥에서 가상 화면을 만들어 보내는 `--headless-display` 를 개발본에서 옮겨 왔습니다.
 
 ### 같이 쓸 때
 
